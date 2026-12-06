@@ -165,7 +165,7 @@ export type Referral = {
   cta: string;
   accent: string;
   group: ReferralGroup;
-  visual: "capital-one" | "wise" | "starryblu" | "bit" | "bybit" | "savo" | "mexc" | "plasma" | "muse" | "cliproxy" | "ipequal" | "antbank" | "ifast" | "redpocket" | "ronvip" | "airnova" | "cmb-visa";
+  visual: "capital-one" | "wise" | "starryblu" | "bit" | "bybit" | "savo" | "mexc" | "plasma" | "muse" | "cliproxy" | "ipequal" | "antbank" | "ifast" | "redpocket" | "ronvip" | "airnova" | "cmb-visa" | "sofi";
   badge?: string;
   art?: CardArt[];
   code?: { label: string; value: string; hint?: string };
@@ -315,6 +315,26 @@ const allReferrals: Referral[] = [
     art: [{ src: "/cards/cmb-visa.png", alt: "招商银行全币种国际信用卡（Visa）卡面" }],
     footnote:
       "卡面来自招商银行官网，仅作示意。链接为招行推荐办卡入口，申请时可按需选择全币种 Visa；具体卡种权益、年费、商户支付及海外银行对电子账单地址证明的认可标准，以招商银行及相关机构实际规则为准。",
+  },
+  {
+    id: "sofi",
+    slug: "sofi",
+    issuer: "SoFi",
+    category: "银行账户",
+    title: "SoFi",
+    // 2026-12-06 官方邀请页标题是 “get up to $400 with SoFi”，并有 Terms apply。
+    // 不写价梯、入金门槛、费用、人数上限或截止日期。
+    tagline: "通过我的邀请链接开通 SoFi，最高可达 400 美元。Terms apply。",
+    points: [
+      "活动、奖励价梯和资格以 SoFi 官网为准。",
+    ],
+    // 必须保留原始 /invite/money 链接和全部查询参数，不用跳转后的 signup 地址。
+    href: "https://www.sofi.com/invite/money?gcp=84f1c63e-4004-4495-92fb-de780e8a28d5&isAliasGcp=false&siid=bfd531b9-88c9-4136-bb57-baf1644b419c",
+    cta: "通过邀请开通 SoFi",
+    accent: "#00A2C7",
+    group: "bank",
+    visual: "sofi",
+    footnote: "活动、奖励价梯和资格以 SoFi 官网为准。Terms apply。",
   },
   {
     id: "bit",
