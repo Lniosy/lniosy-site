@@ -326,7 +326,6 @@ const allReferrals: Referral[] = [
     // 不写价梯、入金门槛、费用、人数上限或截止日期。
     tagline: "通过我的邀请链接开通 SoFi，最高可达 400 美元。Terms apply。",
     points: [
-      "通过我的邀请链接开通 SoFi，最高可达 400 美元。Terms apply。",
       "活动、奖励价梯和资格以 SoFi 官网为准。",
     ],
     // 必须保留原始 /invite/money 链接和全部查询参数，不用跳转后的 signup 地址。
