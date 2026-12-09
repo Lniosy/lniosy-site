@@ -165,7 +165,7 @@ export type Referral = {
   cta: string;
   accent: string;
   group: ReferralGroup;
-  visual: "capital-one" | "wise" | "starryblu" | "bit" | "bybit" | "savo" | "mexc" | "plasma" | "muse" | "cliproxy" | "ipequal" | "antbank" | "ifast" | "redpocket" | "ronvip" | "airnova" | "cmb-visa" | "sofi";
+  visual: "capital-one" | "wise" | "starryblu" | "bit" | "bybit" | "savo" | "mexc" | "plasma" | "etherfi" | "muse" | "cliproxy" | "ipequal" | "antbank" | "ifast" | "redpocket" | "ronvip" | "airnova" | "cmb-visa" | "sofi";
   badge?: string;
   art?: CardArt[];
   code?: { label: string; value: string; hint?: string };
@@ -432,6 +432,22 @@ const allReferrals: Referral[] = [
     group: "crypto",
     visual: "plasma",
     footnote: "返现与档位规则以 Plasma 官网为准；加密资产波动大、有风险，请遵守当地法律法规。",
+  },
+  {
+    id: "etherfi",
+    slug: "etherfi",
+    issuer: "ether.fi",
+    category: "加密卡 · ether.fi",
+    title: "ether.fi 卡",
+    // 卖点只用这一句。不要再写其他返现档、旅行倍率或邀请凑单。
+    tagline: "Core 每月前 2000 美元刷卡返 3%，返的是 ETHFI",
+    points: ["返现与资格以 ether.fi 官网为准。"],
+    href: "https://www.ether.fi/@7581aa39",
+    cta: "通过邀请申请 ether.fi 卡",
+    accent: "#4C09A2",
+    group: "crypto",
+    visual: "etherfi",
+    footnote: "返现与资格以 ether.fi 官网为准；加密资产有风险。",
   },
   {
     id: "muse",

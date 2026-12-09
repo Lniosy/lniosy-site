@@ -19,6 +19,7 @@ const stageBg: Record<Referral["visual"], string> = {
   savo: "#c8f0df",
   mexc: "#d5e4ff",
   plasma: "#e1f5b8",
+  etherfi: "#e4dcfb",
   muse: "#d9ccff",
   cliproxy: "#e4dcff",
   ipequal: "#cfeedd",
@@ -40,6 +41,7 @@ const stageCaption: Partial<Record<Referral["visual"], string>> = {
   savo: "全球加密 U 卡",
   mexc: "交易所 · 加密 U 卡",
   plasma: "稳定币 Visa 卡",
+  etherfi: "加密 U 卡",
   muse: "个人 AI 智能体",
   cliproxy: "跨境网络 · 住宅 IP",
   redpocket: "美国手机号 · 实体 / eSIM",
@@ -152,6 +154,9 @@ function CenterMark({ r }: { r: Referral }) {
   }
   if (r.visual === "plasma") {
     return <LogoImg src="/logos/plasma.svg" alt="Plasma" ratio="120 / 28" className="relative z-[1] h-10 w-auto max-w-[88%]" />;
+  }
+  if (r.visual === "etherfi") {
+    return <LogoImg src="/logos/etherfi.svg" alt="ether.fi" ratio="1 / 1" className="relative z-[1] h-20 w-20" />;
   }
   if (r.visual === "muse") {
     return (
