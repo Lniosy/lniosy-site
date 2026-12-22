@@ -36,6 +36,7 @@
   --card-shadow: #5b4aa322;
   --grid-line: #6d4dff14;
   --hero-ink: #2a2150;
+  --stage-zabank: #c8f6e6;
 }
 
 .dark {
@@ -63,6 +64,7 @@
   --card-shadow: #00000080;
   --grid-line: #ffffff12;
   --hero-ink: #f4f1ff;
+  --stage-zabank: #16382e;
 }
 
 html {

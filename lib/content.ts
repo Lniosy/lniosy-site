@@ -165,7 +165,7 @@ export type Referral = {
   cta: string;
   accent: string;
   group: ReferralGroup;
-  visual: "capital-one" | "wise" | "starryblu" | "bit" | "bybit" | "savo" | "mexc" | "plasma" | "etherfi" | "muse" | "cliproxy" | "ipequal" | "antbank" | "ifast" | "redpocket" | "ronvip" | "airnova" | "cmb-visa" | "sofi";
+  visual: "capital-one" | "wise" | "starryblu" | "bit" | "bybit" | "savo" | "mexc" | "plasma" | "etherfi" | "muse" | "cliproxy" | "ipequal" | "antbank" | "ifast" | "redpocket" | "ronvip" | "airnova" | "cmb-visa" | "sofi" | "zabank";
   badge?: string;
   art?: CardArt[];
   code?: { label: string; value: string; hint?: string };
@@ -335,6 +335,26 @@ const allReferrals: Referral[] = [
     group: "bank",
     visual: "sofi",
     footnote: "活动、奖励价梯和资格以 SoFi 官网为准。Terms apply。",
+  },
+  {
+    id: "zabank",
+    slug: "zabank",
+    issuer: "ZA Bank",
+    category: "银行 · 香港",
+    title: "香港众安银行（ZA Bank）",
+    tagline: "香港数字银行，开户时可填我的邀请码",
+    points: [
+      "官网和邀请码分开：打开官网不会自动带上邀请码，开户时需要手动填写",
+      "活动、费用与开户资格以众安银行（ZA Bank）官网为准。",
+    ],
+    // 原稿只有官网和手动邀请码，没有带参数的专属链接
+    href: "https://bank.za.group/hk/",
+    cta: "前往众安银行官网",
+    accent: "#00CF9A",
+    group: "bank",
+    visual: "zabank",
+    code: { label: "邀请码", value: "DM57B8", hint: "开户时手动填写，全大写" },
+    footnote: "活动、费用与开户资格以众安银行（ZA Bank）官网为准。",
   },
   {
     id: "bit",
