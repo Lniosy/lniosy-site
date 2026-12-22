@@ -18,7 +18,7 @@ const categoryTitle: Record<string, string> = {
 const categoryHint: Record<string, string> = {
   bank: "招行 · Wise · Capital One",
   securities: "BIT 证券",
-  crypto: "Bybit · Savo · MEXC · Plasma",
+  crypto: "Bybit · Savo · MEXC · ether.fi",
   tools: "AI / IP / 手机号",
 };
 
