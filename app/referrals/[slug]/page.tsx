@@ -34,7 +34,7 @@ export default async function ReferralSlugPage({ params }: { params: Promise<{ s
       <SiteHeader current="/referrals/" />
       <div className="relative z-10 mx-auto max-w-[75rem] px-4 pb-8 pt-4 sm:px-8">
         <nav aria-label="面包屑" className="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted">
-          <Link href="/referrals/" className="inline-flex min-h-11 items-center rounded-full bg-white px-4 font-bold text-ink">← 全部邀请</Link>
+          <Link href="/referrals/" className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 font-bold text-ink">← 全部邀请</Link>
           <span aria-hidden>/</span>
           <span className="truncate font-semibold text-ink">{r.issuer}</span>
         </nav>

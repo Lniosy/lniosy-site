@@ -437,6 +437,7 @@ const allReferrals: Referral[] = [
   {
     id: "plasma",
     slug: "plasma",
+    hidden: true, // 暂时下架，老板要求；恢复时删掉 hidden
     issuer: "Plasma",
     category: "加密卡 · Plasma",
     title: "Plasma One",

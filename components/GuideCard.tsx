@@ -13,7 +13,7 @@ const tone: Record<Guide["category"], string> = {
 
 export default function GuideCard({ guide, showCover = true }: { guide: Guide; showCover?: boolean }) {
   return (
-    <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-raised)]">
+    <article className="texture-card flex h-full min-w-0 flex-col">
       <a href={guide.href} {...ext} className="flex min-w-0 flex-1 flex-col">
         {showCover && (
           <img
@@ -30,13 +30,13 @@ export default function GuideCard({ guide, showCover = true }: { guide: Guide; s
               <span className={`h-2 w-2 rounded-full ${tone[guide.category]}`} aria-hidden />
               {categoryLabel[guide.category]}
             </span>
-            {guide.recent && <span className="rounded-full bg-sun px-2 py-0.5 font-bold">近期</span>}
+            {guide.recent && <span className="rounded-full bg-copy px-2 py-0.5 font-bold">近期</span>}
             <time dateTime={guide.dateTime} className="ml-auto text-muted">{guide.date}</time>
           </div>
           <h3 className="mt-2 text-lg font-extrabold leading-snug">{guide.title}</h3>
           <p className="mt-2 text-sm leading-6 text-muted">{guide.summary}</p>
           {guide.notice && (
-            <p className="mt-3 rounded-2xl bg-sun px-3 py-2 text-sm font-bold leading-6 text-[#36302b]">{guide.notice}</p>
+            <p className="mt-3 rounded-2xl bg-copy px-3 py-2 text-sm font-bold leading-6 text-ink">{guide.notice}</p>
           )}
           <span className="mt-auto inline-flex min-h-11 items-center gap-1.5 pt-4 text-sm font-bold">
             去 X 阅读 <Arrow className="h-3.5 w-3.5" />

@@ -9,7 +9,7 @@
 3. 分类推广：信用卡与银行账户、证券、加密 U 卡、出海工具。推广和教程分成两套入口。信用卡与银行账户这一组的 id 仍是 `bank`，锚点仍是 `#ref-bank`。另外三组锚点是 `#ref-securities`、`#ref-crypto`、`#ref-tools`。
 4. 单卡页 `/referrals/<slug>/` 与列表共用数据。跳转页 `/go/<id>/` 只负责打开邀请或官网地址，并保留 Vercel Analytics。
 
-BIT 证券和 Bybit 是两张卡。招商银行全币种 Visa 在 `bank` 组，卡面用官网图。StarryBlu 保持 `hidden`。ronvip 保持注释。免费领保持空列表（腾讯打车不恢复）。
+BIT 证券和 Bybit 是两张卡。招商银行全币种 Visa 在 `bank` 组，卡面用官网图。StarryBlu 和 Plasma One 保持 `hidden`。ronvip 保持注释。免费领保持空列表（腾讯打车不恢复）。
 
 ## X 关注者
 
