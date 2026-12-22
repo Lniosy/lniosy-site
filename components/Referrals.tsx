@@ -26,6 +26,7 @@ const stageBg: Record<Referral["visual"], string> = {
   antbank: "#9ed9da",
   ifast: "#d8e8ff",
   sofi: "#d7f4f8",
+  zabank: "#c8f6e6",
   redpocket: "#ffd5de",
   ronvip: "#d9e9ff",
   airnova: "#cde8ff",
@@ -36,6 +37,7 @@ const stageCaption: Partial<Record<Referral["visual"], string>> = {
   antbank: "银行 · 澳门",
   ifast: "英国 · 银行账户",
   sofi: "银行账户",
+  zabank: "银行 · 香港",
   bit: "证券 · 港股 · 美股",
   bybit: "加密 U 卡 · Bybit Card",
   savo: "全球加密 U 卡",
@@ -130,6 +132,14 @@ function CenterMark({ r }: { r: Referral }) {
   }
   if (r.visual === "sofi") {
     return <LogoImg src="/logos/sofi.svg" alt="SoFi" ratio="84 / 24" className="relative z-[1] h-10 w-auto max-w-[88%]" />;
+  }
+  if (r.visual === "zabank") {
+    return (
+      <div className="relative z-[1] flex max-w-[92%] items-center gap-3">
+        <LogoImg src="/logos/zabank.svg" alt="" ratio="1 / 1" className="h-12 w-12 shrink-0" />
+        <span className={word}>ZA Bank</span>
+      </div>
+    );
   }
   if (r.visual === "bit") {
     return <LogoImg src="/logos/bit.svg" alt="BIT" ratio="48 / 24" className="relative z-[1] h-11 w-auto" />;
