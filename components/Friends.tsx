@@ -9,7 +9,7 @@ function FriendCard({ friend, priority }: { friend: Extract<Friend, FriendSite>;
   const xHref = friendOutbound(friend.xUrl);
   const attribution = `站长：${friend.ownerName} ${friend.ownerHandle}`;
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-[var(--shadow-raised)] sm:p-6">
+    <article className="texture-card flex h-full flex-col p-5 sm:p-6">
       <a href={xHref} {...ext} className="flex min-h-14 items-center gap-3">
         <Image src={friend.avatar} alt="" width={56} height={56} priority={priority} className="h-14 w-14 shrink-0 rounded-full object-cover" />
         <span className="min-w-0">
@@ -33,11 +33,11 @@ function FriendCard({ friend, priority }: { friend: Extract<Friend, FriendSite>;
       </a>
       <p className="mt-4 text-sm leading-6 text-muted">{friend.summary}</p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <a href={siteHref} {...ext} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-white">
+        <a href={siteHref} {...ext} className="btn-solid inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold">
           {friend.siteName} <Arrow className="h-4 w-4 shrink-0" />
         </a>
         {friend.extra ? (
-          <a href={friendOutbound(friend.extra.href)} {...ext} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-white px-5 text-sm font-bold">
+          <a href={friendOutbound(friend.extra.href)} {...ext} className="btn-ghost inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold">
             {friend.extra.label} <Arrow className="h-4 w-4 shrink-0" />
           </a>
         ) : null}
@@ -63,7 +63,7 @@ function SiteBlock({ site }: { site: FriendSite }) {
         <Image src={site.preview} alt={`${site.siteName} 首页首屏`} width={site.previewWidth} height={site.previewHeight} className="h-auto w-full" />
       </a>
       <p className="mt-3 text-sm leading-6 text-muted">{site.summary}</p>
-      <a href={siteHref} {...ext} className="mt-3 inline-flex min-h-12 max-w-full items-center justify-center gap-2 self-start rounded-full bg-ink px-5 text-sm font-bold text-white">
+      <a href={siteHref} {...ext} className="btn-solid mt-3 inline-flex min-h-12 max-w-full items-center justify-center gap-2 self-start rounded-full px-5 text-sm font-bold">
         {site.siteName} <Arrow className="h-4 w-4 shrink-0" />
       </a>
     </div>
@@ -74,7 +74,7 @@ function MultiFriendCard({ friend }: { friend: Extract<Friend, { sites: FriendSi
   const xHref = friendOutbound(friend.xUrl);
   const attribution = `站长：${friend.ownerName} ${friend.ownerHandle}`;
   return (
-    <article className="overflow-hidden rounded-3xl bg-white p-5 shadow-[var(--shadow-raised)] sm:p-6">
+    <article className="texture-card p-5 sm:p-6">
       <a href={xHref} {...ext} className="flex min-h-14 items-center gap-3">
         <Image src={friend.avatar} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover" />
         <span className="min-w-0">
@@ -97,7 +97,7 @@ function MultiFriendCard({ friend }: { friend: Extract<Friend, { sites: FriendSi
 
 export function FriendList() {
   if (!friends.length) {
-    return <p className="rounded-3xl bg-white px-5 py-8 text-sm text-muted shadow-[var(--shadow-raised)]">还没有收录推友站点。</p>;
+    return <p className="texture-card px-5 py-8 text-sm text-muted">还没有收录推友站点。</p>;
   }
   return (
     <ul className="grid gap-4">

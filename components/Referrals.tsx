@@ -5,6 +5,12 @@ import { goHref, referralPath, referrals as allReferrals, referralGroups, disclo
 import CopyBlock from "./CopyBlock";
 import { matches, referralText } from "@/lib/search";
 import { Arrow, Check } from "./Icons";
+import { AnimatedBackground } from "./motion/animated-background";
+import { InView } from "./motion/in-view";
+import { Spotlight } from "./motion/spotlight";
+import { Tilt } from "./motion/tilt";
+import { BorderTrail } from "./motion/border-trail";
+import { useEffect, useState } from "react";
 
 const sponsored = { target: "_blank", rel: "noopener sponsored" } as const;
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -48,7 +54,6 @@ const stageCaption: Partial<Record<Referral["visual"], string>> = {
   airnova: "全球旅行 eSIM",
 };
 
-const pillTones = ["bg-white", "bg-[#d9e9ff]", "bg-[#ffcfdf]", "bg-[#daf3b9]"];
 const pillLabel: Record<string, string> = {
   bank: "信用卡 · 银行",
   securities: "证券",
@@ -102,7 +107,7 @@ function LogoImg({ src, alt, className, ratio }: { src: string; alt: string; cla
 function CornerMark({ r }: { r: Referral }) {
   if (r.visual === "capital-one") {
     return (
-      <span className="absolute left-3 top-2.5 z-[2] inline-flex max-w-[52%] items-center rounded-full bg-white/90 px-2.5 py-1 shadow-sm">
+      <span className="logo-chip absolute left-3 top-2.5 z-[2] inline-flex max-w-[52%] items-center rounded-full px-2.5 py-1 shadow-sm">
         <LogoImg src="/logos/capital-one.svg" alt="Capital One" ratio="418 / 150" className="h-5 w-auto" />
       </span>
     );
@@ -120,7 +125,7 @@ function CenterMark({ r }: { r: Referral }) {
   const word = "text-[32px] font-black leading-none tracking-tight text-ink";
   if (r.visual === "antbank") {
     return (
-      <div className="relative z-[1] flex max-w-[92%] items-center justify-center rounded-2xl bg-white/95 px-5 py-3.5 shadow-sm">
+      <div className="logo-chip relative z-[1] flex max-w-[92%] items-center justify-center rounded-2xl px-5 py-3.5 shadow-sm">
         <LogoImg src="/logos/antbank.svg" alt="蚂蚁银行（澳门）" ratio="290 / 26" className="h-auto max-h-7 w-auto" />
       </div>
     );
@@ -161,7 +166,7 @@ function CenterMark({ r }: { r: Referral }) {
   if (r.visual === "muse") {
     return (
       <div className="relative z-[1] flex max-w-[92%] items-center gap-3">
-        <span className="grid h-[68px] w-[68px] shrink-0 place-items-center rounded-2xl bg-white shadow-sm">
+        <span className="logo-chip grid h-[68px] w-[68px] shrink-0 place-items-center rounded-2xl shadow-sm">
           <LogoImg src="/logos/muse.svg" alt="" ratio="1 / 1" className="h-11 w-11" />
         </span>
         <span className={word}>Muse</span>
@@ -177,7 +182,7 @@ function CenterMark({ r }: { r: Referral }) {
   }
   if (r.visual === "redpocket") {
     return (
-      <div className="relative z-[1] flex max-w-[92%] items-center justify-center rounded-2xl bg-white px-5 py-3 shadow-sm">
+      <div className="logo-chip relative z-[1] flex max-w-[92%] items-center justify-center rounded-2xl px-5 py-3 shadow-sm">
         <LogoImg src="/logos/redpocket.png" alt="RedPocket" ratio="350 / 106" className="h-11 w-auto" />
       </div>
     );
@@ -235,13 +240,16 @@ function Points({ items }: { items: string[] }) {
   );
 }
 
-function ReferralCard({ r }: { r: Referral }) {
+function ReferralCard({ r, delay = 0 }: { r: Referral; delay?: number }) {
   return (
-    <article id={`referral-${r.id}`} className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-raised)]">
-      <a href={goHref(r.id)} {...sponsored} aria-label={`${r.title}（邀请链接）`} className="block">
+    <InView delay={delay} className="h-full">
+    <article id={`referral-${r.id}`} className="texture-card relative flex h-full min-w-0 scroll-mt-28 flex-col">
+      <BorderTrail />
+      <Spotlight />
+      <a href={goHref(r.id)} {...sponsored} aria-label={`${r.title}（邀请链接）`} className="relative z-10 block">
         <CardVisual r={r} />
       </a>
-      <div className="flex min-w-0 flex-1 flex-col gap-3 p-5">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col gap-3 p-5">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[11px] font-bold text-muted">{r.category}</p>
           <a href={referralPath(r)} className="inline-flex min-h-11 shrink-0 items-center text-xs font-bold">详情</a>
@@ -255,13 +263,14 @@ function ReferralCard({ r }: { r: Referral }) {
           </a>
         )}
         <div className="mt-auto flex flex-col gap-3">
-          <a href={goHref(r.id)} {...sponsored} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-4 text-sm font-bold text-white">
+          <a href={goHref(r.id)} {...sponsored} className="btn-solid inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-bold">
             {r.cta} <Arrow className="h-4 w-4" />
           </a>
           {r.footnote ? <p className="text-xs leading-6 text-muted">{r.footnote}</p> : null}
         </div>
       </div>
     </article>
+    </InView>
   );
 }
 
@@ -273,7 +282,7 @@ export function HomeReferrals() {
   });
   return (
     <div className="grid items-stretch gap-4 lg:grid-cols-3">
-      {items.map((r) => <ReferralCard key={r.id} r={r} />)}
+      {items.map((r, i) => <ReferralCard key={r.id} r={r} delay={i * 0.05} />)}
     </div>
   );
 }
@@ -282,10 +291,16 @@ export function SingleReferral({ r }: { r: Referral }) {
   return (
     <div>
       <article className="grid items-stretch gap-4 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-[28px] lg:h-full">
-          <CardVisual r={r} tall />
-        </div>
-        <div className="flex min-w-0 flex-col gap-4 rounded-[28px] bg-white p-5 shadow-[var(--shadow-raised)] sm:p-7">
+        <Tilt rotationFactor={5} className="h-full">
+          <div className="texture-card relative h-full overflow-hidden lg:h-full">
+            <BorderTrail />
+            <Spotlight size={260} />
+            <div className="relative z-10 h-full">
+              <CardVisual r={r} tall />
+            </div>
+          </div>
+        </Tilt>
+        <div className="texture-card flex min-w-0 flex-col gap-4 p-5 sm:p-7">
           <p className="text-xs font-bold text-muted">{r.category}</p>
           <h1 className="text-[28px] font-black leading-tight tracking-tight sm:text-[34px]">{r.title}</h1>
           <p className="text-base leading-7 text-muted">{r.tagline}</p>
@@ -314,7 +329,7 @@ export function SingleReferral({ r }: { r: Referral }) {
             </ul>
           )}
           <CopyBlock r={r} />
-          <a href={goHref(r.id)} {...sponsored} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-white">
+          <a href={goHref(r.id)} {...sponsored} className="btn-solid inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold">
             {r.cta} <Arrow className="h-4 w-4" />
           </a>
           {r.guide && (
@@ -329,7 +344,7 @@ export function SingleReferral({ r }: { r: Referral }) {
           )}
         </div>
       </article>
-      <aside className="mt-4 rounded-3xl bg-white px-5 py-4 text-sm leading-6 text-muted shadow-[var(--shadow-raised)]">
+      <aside className="texture-card mt-4 px-5 py-4 text-sm leading-6 text-muted">
         {r.footnote && <p>{r.footnote}</p>}
         <p className={r.footnote ? "mt-2" : ""}>{disclosureFor(r)}</p>
         <p className="mt-2">本站不是银行或金融机构。申请条件、费用和结果以官方机构为准。个人经验不构成税务或法律建议。</p>
@@ -338,26 +353,52 @@ export function SingleReferral({ r }: { r: Referral }) {
   );
 }
 
+function groupFromHash() {
+  if (typeof window === "undefined") return referralGroups[0]?.id ?? "bank";
+  const hash = window.location.hash.replace("#ref-", "");
+  return referralGroups.some((g) => g.id === hash) ? hash : (referralGroups[0]?.id ?? "bank");
+}
+
 export default function Referrals({ q = "" }: { q?: string }) {
   const referrals = q.trim() ? allReferrals.filter((r) => matches(referralText(r), q)) : allReferrals;
+  const [activeGroup, setActiveGroup] = useState<string>(referralGroups[0]?.id ?? "bank");
+
+  useEffect(() => {
+    const sync = () => setActiveGroup(groupFromHash());
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
 
   return (
     <section id="referrals" aria-label="邀请推荐" className="scroll-mt-28 pb-4">
       <nav aria-label="邀请分类" className="mb-5">
-        <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {referralGroups.map((g, i) => {
-            const count = referrals.filter((r) => r.group === g.id).length;
-            return (
-              <li key={g.id}>
-                <a href={`#ref-${g.id}`} title={g.label} className={`flex min-h-11 items-center gap-2 rounded-full px-3 ${pillTones[i % pillTones.length]}`}>
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white/80 font-mono text-[11px] font-bold">{String(i + 1).padStart(2, "0")}</span>
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <AnimatedBackground
+            defaultValue={activeGroup}
+            enableHover
+            className="rounded-full bg-copy"
+            transition={{ type: "spring", bounce: 0.16, duration: 0.38 }}
+          >
+            {referralGroups.map((g, i) => {
+              const count = referrals.filter((r) => r.group === g.id).length;
+              return (
+                <a
+                  key={g.id}
+                  href={`#ref-${g.id}`}
+                  data-id={g.id}
+                  title={g.label}
+                  onClick={() => setActiveGroup(g.id)}
+                  className="flex min-h-11 w-full items-center gap-2 rounded-full border border-line bg-surface/80 px-3"
+                >
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-copy font-mono text-[11px] font-bold">{String(i + 1).padStart(2, "0")}</span>
                   <span className="min-w-0 flex-1 text-sm font-bold leading-tight">{pillLabel[g.id] ?? g.label}</span>
                   <span className="ml-auto font-mono text-[11px] text-muted">{count}</span>
                 </a>
-              </li>
-            );
-          })}
-        </ul>
+              );
+            })}
+          </AnimatedBackground>
+        </div>
       </nav>
 
       {referralGroups.map((g) => {
@@ -370,7 +411,7 @@ export default function Referrals({ q = "" }: { q?: string }) {
               <span className="font-mono text-xs text-muted">{items.length}</span>
             </div>
             <div className={`grid items-stretch gap-4 md:grid-cols-2 ${items.length >= 3 && items.length % 3 !== 1 ? "xl:grid-cols-3" : ""}`}>
-              {items.map((r) => <ReferralCard key={r.id} r={r} />)}
+              {items.map((r, i) => <ReferralCard key={r.id} r={r} delay={Math.min(i, 5) * 0.04} />)}
             </div>
           </div>
         );

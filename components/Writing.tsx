@@ -15,7 +15,7 @@ const guideUrls = new Set(guides.map((g) => g.href));
 
 function PostCard({ p }: { p: Post }) {
   return (
-    <a href={p.url} {...ext} className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-raised)]">
+    <a href={p.url} {...ext} className="texture-card group flex h-full flex-col">
       {p.image && (
         <div className="relative aspect-[2/1] overflow-hidden" style={{ background: p.imageBg ?? "#f6f3ff" }}>
           <img src={p.image} alt="" className="h-full w-full object-contain" />
@@ -57,10 +57,10 @@ export default function Writing({ q = "", embedded = false }: { q?: string; embe
         type="button"
         aria-pressed={on}
         onClick={() => setActive(id)}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 text-sm font-bold ${on ? "bg-ink text-white" : "bg-white text-ink"}`}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 text-sm font-bold ${on ? "btn-solid" : "bg-surface text-ink"}`}
       >
         {label}
-        <span className={`font-mono text-[11px] ${on ? "text-white/80" : "text-muted"}`}>{n}</span>
+        <span className={`font-mono text-[11px] ${on ? "opacity-80" : "text-muted"}`}>{n}</span>
       </button>
     );
   };

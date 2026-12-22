@@ -35,11 +35,11 @@ export default function MuseJump() {
       <meta httpEquiv="refresh" content={`0;url=${MUSE_ARTICLE_URL}`} />
       <SiteHeader current="/guides/" />
       <div className="relative z-10 mx-auto max-w-xl px-4 py-16 sm:px-8">
-        <div className="rounded-3xl bg-white p-6 shadow-[var(--shadow-raised)] sm:p-8">
+        <div className="rounded-3xl bg-surface p-6 shadow-[var(--shadow-raised)] sm:p-8">
           <p className="text-xs font-bold text-muted">旧地址兼容</p>
           <h1 className="mt-2 text-2xl font-black tracking-tight">这篇改在 X 上阅读</h1>
           <p className="mt-3 text-sm leading-6 text-muted">站内不再放正文。页面会自动跳到原文。如果没有跳转，请点下面的按钮。</p>
-          <a href={MUSE_ARTICLE_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-white">
+          <a href={MUSE_ARTICLE_URL} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 btn-solid rounded-full px-5 text-sm font-bold">
             去 X 阅读 <Arrow className="h-4 w-4" />
           </a>
           <p className="mt-4 break-all text-xs leading-5 text-muted">

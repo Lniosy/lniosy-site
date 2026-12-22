@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-paper: #ede9ff;
+  --color-paper: #eef1ff;
   --color-surface: #ffffff;
-  --color-ink: #24203d;
-  --color-muted: #635d7f;
-  --color-line: #d8d1ef;
-  --color-accent: #7953ec;
-  --color-rebate: #dafa83;
-  --color-rebate-ink: #2e3b12;
-  --color-copy: #f6f3ff;
+  --color-ink: #161326;
+  --color-muted: #5b5678;
+  --color-line: #d5d0ee;
+  --color-accent: #6d4dff;
+  --color-rebate: #d8f56a;
+  --color-rebate-ink: #24310c;
+  --color-copy: #f4f1ff;
   --color-lavender: #c7b6ff;
   --color-sun: #f9f177;
   --color-coral: #ff9d86;
   --color-mint: #9ed9da;
+  --color-solid: #1a1630;
+  --color-on-solid: #ffffff;
   --font-sans: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --radius-card: 24px;
-  --shadow-raised: 0 5px 0 #bdb0df25;
+  --shadow-raised: 0 18px 40px #6d4dff14;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --motion-fast: 160ms;
   --motion-base: 200ms;
+}
+
+:root {
+  color-scheme: light;
+  --glow-a: #b9a6ff;
+  --glow-b: #8fd4ff;
+  --glow-c: #ffd0ea;
+  --card-highlight: #ffffffcc;
+  --card-shadow: #5b4aa322;
+  --grid-line: #6d4dff14;
+  --hero-ink: #2a2150;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-paper: #09090b;
+  --color-surface: #141622;
+  --color-ink: #f4f1ff;
+  --color-muted: #b7b1d4;
+  --color-line: #2c3148;
+  --color-accent: #b39bff;
+  --color-rebate: #d8f56a;
+  --color-rebate-ink: #1c2808;
+  --color-copy: #1b1e2e;
+  --color-lavender: #8d78e8;
+  --color-sun: #e4d56a;
+  --color-coral: #ff9d86;
+  --color-mint: #7ec8c9;
+  --color-solid: #ece8ff;
+  --color-on-solid: #0b0d17;
+  --shadow-raised: 0 18px 50px #00000066;
+  --glow-a: #6d4dff;
+  --glow-b: #22d3ee;
+  --glow-c: #f472b6;
+  --card-highlight: #ffffff14;
+  --card-shadow: #00000080;
+  --grid-line: #ffffff12;
+  --hero-ink: #f4f1ff;
 }
 
 html {
@@ -37,10 +79,10 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-::selection { background: var(--color-ink); color: #fff; }
+::selection { background: var(--color-accent); color: #fff; }
 :focus { outline: none; }
 :focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
 a, button, summary, [role="button"] { touch-action: manipulation; }
@@ -54,13 +96,139 @@ html, body { overflow-x: clip; }
   z-index: 80;
   transform: translateY(-150%);
   border-radius: 999px;
-  background: var(--color-ink);
-  color: #fff;
+  background: var(--color-solid);
+  color: var(--color-on-solid);
   padding: 0.7rem 1rem;
   font-size: 0.875rem;
   font-weight: 700;
 }
 .skip-link:focus { transform: none; }
+
+.atmosphere {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.atmosphere-mesh {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(42% 38% at 12% 8%, color-mix(in srgb, var(--glow-a) 55%, transparent), transparent 70%),
+    radial-gradient(36% 32% at 88% 12%, color-mix(in srgb, var(--glow-b) 42%, transparent), transparent 72%),
+    radial-gradient(40% 36% at 70% 88%, color-mix(in srgb, var(--glow-c) 38%, transparent), transparent 70%),
+    radial-gradient(30% 28% at 20% 80%, color-mix(in srgb, var(--glow-a) 28%, transparent), transparent 70%);
+  filter: blur(8px);
+  animation: aurora-shift 18s ease-in-out infinite alternate;
+}
+.atmosphere-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 78%);
+}
+.atmosphere-beams {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 0 42%, color-mix(in srgb, var(--glow-a) 18%, transparent) 50%, transparent 58%),
+    linear-gradient(70deg, transparent 0 58%, color-mix(in srgb, var(--glow-b) 14%, transparent) 66%, transparent 74%);
+  opacity: 0.7;
+}
+
+.texture-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--color-line);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 88%, white), var(--color-surface));
+  box-shadow:
+    inset 0 1px 0 var(--card-highlight),
+    0 0 0 1px color-mix(in srgb, var(--color-line) 70%, transparent),
+    var(--shadow-raised);
+  backdrop-filter: blur(18px);
+}
+.dark .texture-card {
+  background:
+    linear-gradient(180deg, #1b1e2ecc, #12141fcc);
+}
+
+.border-trail {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--trail-angle, 0deg), transparent 0 68%, var(--color-accent) 80%, #67e8f9 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: trail-spin 5.5s linear infinite;
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid color-mix(in srgb, var(--color-line) 80%, white);
+  background:
+    radial-gradient(80% 70% at 10% 0%, color-mix(in srgb, var(--glow-a) 55%, transparent), transparent 60%),
+    radial-gradient(70% 60% at 100% 100%, color-mix(in srgb, var(--glow-b) 35%, transparent), transparent 62%),
+    linear-gradient(160deg, #f7f4ff, #e7e0ff 55%, #f4fbff);
+  box-shadow: inset 0 1px 0 #ffffffcc, 0 24px 60px #6d4dff22;
+}
+.dark .hero-panel {
+  border-color: #3a3f5c;
+  background:
+    radial-gradient(80% 70% at 8% 0%, #6d4dff55, transparent 58%),
+    radial-gradient(70% 60% at 100% 100%, #22d3ee33, transparent 60%),
+    linear-gradient(160deg, #12141f, #0d1020 60%, #15182a);
+  box-shadow: inset 0 1px 0 #ffffff14, 0 24px 70px #00000088;
+}
+
+.glass-nav {
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  box-shadow: inset 0 1px 0 var(--card-highlight), 0 12px 40px var(--card-shadow);
+  backdrop-filter: blur(20px);
+}
+
+.logo-chip {
+  background: #ffffff;
+  color: #161326;
+}
+
+.btn-solid {
+  background: var(--color-solid);
+  color: var(--color-on-solid);
+}
+.btn-ghost {
+  border: 1px solid var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  color: var(--color-ink);
+}
+
+.shiny-text {
+  background: linear-gradient(110deg, var(--color-ink) 0 38%, var(--color-accent) 50%, var(--color-ink) 62% 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-move 3.6s linear infinite;
+}
+
+.stat-tile {
+  border: 1px solid var(--color-line);
+  background:
+    radial-gradient(80% 80% at 0% 0%, color-mix(in srgb, var(--glow-a) 28%, transparent), transparent 60%),
+    var(--color-surface);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-raised);
+}
 
 .bento-card {
   background: var(--color-surface);
@@ -68,6 +236,24 @@ html, body { overflow-x: clip; }
   box-shadow: var(--shadow-raised);
 }
 .text-\[11px\], .text-\[10px\] { font-size: 0.75rem; line-height: 1.45; }
+
+@property --trail-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes trail-spin {
+  to { --trail-angle: 360deg; }
+}
+@keyframes aurora-shift {
+  from { transform: translate3d(-2%, -1%, 0) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) scale(1.06); }
+}
+@keyframes shiny-move {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
 
 @media (min-width: 640px) {
   .bento-pair > :last-child:nth-child(odd) {

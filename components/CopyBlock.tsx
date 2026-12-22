@@ -8,7 +8,7 @@ export default function CopyBlock({ r, className = "" }: { r: Referral; badgeOnL
   return (
     <div className={`${className} min-w-0 space-y-2`}>
       {r.notMine ? (
-        <span className="inline-flex rounded-md bg-[#eeeafd] px-2 py-0.5 text-[11px] font-extrabold text-muted">网友分享 · 非本人</span>
+        <span className="inline-flex rounded-md bg-copy px-2 py-0.5 text-[11px] font-extrabold text-muted">网友分享 · 非本人</span>
       ) : (
         <span className="inline-flex rounded-md bg-rebate px-2 py-0.5 text-[11px] font-extrabold text-rebate-ink">我有返利</span>
       )}

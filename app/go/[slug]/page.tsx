@@ -30,10 +30,10 @@ export default async function Go({ params }: { params: Promise<{ slug: string }>
       <noscript>
         <meta httpEquiv="refresh" content={`0;url=${url}`} />
       </noscript>
-      <div className="w-full rounded-[28px] bg-white px-6 py-8 shadow-[var(--shadow-raised)]">
+      <div className="w-full rounded-[28px] bg-surface px-6 py-8 shadow-[var(--shadow-raised)]">
         <p className="font-mono text-xs text-muted">正在跳转</p>
         <p className="mt-3 text-xl font-extrabold">正在前往 {r.title}</p>
-        <a href={url} rel="noopener sponsored" className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-5 text-sm font-bold text-white">如果没有自动跳转，请点这里</a>
+        <a href={url} rel="noopener sponsored" className="mt-6 inline-flex min-h-12 items-center justify-center btn-solid rounded-full px-5 text-sm font-bold">如果没有自动跳转，请点这里</a>
       </div>
       <script
         dangerouslySetInnerHTML={{

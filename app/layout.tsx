@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, X_FOLLOWERS_AS_OF, X_FOLLOWERS_LABEL, X_URL } from "@/lib/content";
+import { MotionProvider } from "@/components/motion/provider";
+import Atmosphere from "@/components/Atmosphere";
 
 const title = "李天才 @Lniosytest｜美卡 ITIN · AI · 独立开发";
 const description =
@@ -9,6 +11,8 @@ const description =
 
 // Google Search Console「HTML 标记」验证：把 content 值填到环境变量 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION 或下面常量；空则不输出。
 const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "";
+
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t==="dark"||(t!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
 
 export const metadata: Metadata = {
   ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
@@ -38,13 +42,20 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#ede9ff" };
+export const viewport: Viewport = { themeColor: [
+  { media: "(prefers-color-scheme: light)", color: "#eef1ff" },
+  { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+] };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        {children}
+        <Atmosphere />
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
       </body>
     </html>
