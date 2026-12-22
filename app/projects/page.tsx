@@ -10,7 +10,7 @@ const description = `李天才（GitHub @Lniosy）的 4 个公开原创仓库：
 export const metadata: Metadata = {
   title,
   description,
-  keywords: ["开源项目", "搜魂", "souhun", "七情六欲", "qiqing-liuyu", "接通 Grok Bot", "酷安 MCP", "coolapk-mcp", "Lniosy"],
+  keywords: ["开源项目", "搜魂", "souhun", "七情六欲", "qiqing-liuyu", "接通 Grok Bot", "grok-bot-relay", "酷安 MCP", "coolapk-mcp", "Lniosy"],
   alternates: { canonical: "/projects/" },
   openGraph: { title, description, url: "/projects/" },
   twitter: { title, description },

@@ -44,10 +44,10 @@ export function SiteHeader({ current }: { current?: string }) {
       <a href="#main" className="skip-link">跳到主要内容</a>
       <div className="glass-nav mx-auto flex max-w-[75rem] flex-col gap-2 rounded-[28px] px-3 py-2 md:flex-row md:items-center md:justify-between md:px-4">
         <div className="flex min-w-0 items-center justify-between gap-3">
-          <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2.5">
+          <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 sm:gap-2.5">
             <Image src="/avatar.jpg" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-full ring-2 ring-white/70 dark:ring-white/15" />
-            <span className="truncate whitespace-nowrap text-[15px] font-extrabold tracking-tight sm:text-[17px]">
-              李天才 <span className="font-semibold text-muted">/ TianCai</span>
+            <span className="whitespace-nowrap text-[15px] font-extrabold tracking-tight sm:text-[17px]">
+              李天才<span className="hidden font-semibold text-muted lg:inline"> / TianCai</span>
             </span>
           </Link>
           <div className="flex items-center gap-2 md:hidden">

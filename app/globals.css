@@ -37,6 +37,10 @@
   --grid-line: #6d4dff14;
   --hero-ink: #2a2150;
   --stage-zabank: #c8f6e6;
+  --stage-souhun: #c5d4fb;
+  --stage-qiqing-liuyu: #ffd5cc;
+  --stage-grok-bot-relay: #e7eef6;
+  --stage-coolapk-mcp: #061018;
 }
 
 .dark {
@@ -65,6 +69,10 @@
   --grid-line: #ffffff12;
   --hero-ink: #f4f1ff;
   --stage-zabank: #16382e;
+  --stage-souhun: linear-gradient(155deg, #1c2744 0%, #141b30 52%, #101626 100%);
+  --stage-qiqing-liuyu: linear-gradient(155deg, #3a2428 0%, #24181c 52%, #1a1418 100%);
+  --stage-grok-bot-relay: linear-gradient(155deg, #1c2433 0%, #151b28 52%, #10141e 100%);
+  --stage-coolapk-mcp: linear-gradient(155deg, #0b1520 0%, #071018 52%, #050b12 100%);
 }
 
 html {

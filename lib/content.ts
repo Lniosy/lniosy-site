@@ -6,10 +6,10 @@ export const X_URL = "https://x.com/Lniosytest";
 // TODO: 上线后替换为正式域名（用于 OG / canonical）
 export const SITE_URL = "https://litiancai.vercel.app";
 
-// X 关注者：2026-11-24 起全站统一显示静态标注「10K+」。
+// X 关注者：2026-12-23 实测 12,353 位，全站统一显示静态标注「12.3K+」。
 // 不是实时接口。首页、文案、meta / JSON-LD、llms.txt 都用这两个常量。
-export const X_FOLLOWERS_LABEL = "10K+";
-export const X_FOLLOWERS_AS_OF = "2026-11-24";
+export const X_FOLLOWERS_LABEL = "12.3K+";
+export const X_FOLLOWERS_AS_OF = "2026-12-23";
 
 export const profile = {
   name: "李天才",

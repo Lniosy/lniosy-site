@@ -13,14 +13,14 @@ function ProjectStage({ project, featured }: { project: Project; featured?: bool
   const frame = featured ? "aspect-video" : "aspect-[2/1]";
   if (project.visual === "banner") {
     return (
-      <div className={`relative shrink-0 overflow-hidden bg-[#061018] ${frame}`}>
+      <div className={`relative shrink-0 overflow-hidden ${frame}`} style={{ background: project.stage }}>
         <img src={project.image} alt={project.imageAlt} width={1280} height={720} className="absolute inset-0 h-full w-full object-contain object-center" />
       </div>
     );
   }
   return (
     <div className={`relative flex shrink-0 items-center justify-center overflow-hidden ${frame}`} style={{ background: project.stage }}>
-      <span aria-hidden className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full border-[18px] border-white/50" />
+      <span aria-hidden className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full border-[18px] border-white/50 dark:border-white/12" />
       <img src={project.image} alt={project.imageAlt} width={512} height={512} className={`relative z-[1] w-auto object-contain ${featured ? "h-32 sm:h-40" : "h-28 sm:h-36"}`} />
     </div>
   );
