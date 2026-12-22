@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { X_URL, profile } from "@/lib/content";
 import { GITHUB_HANDLE, GITHUB_URL } from "@/lib/projects";
 import { Arrow } from "./Icons";
+import { AnimatedBackground } from "./motion/animated-background";
+import { Magnetic } from "./motion/magnetic";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const nav = [
@@ -14,13 +19,23 @@ const nav = [
 
 function FollowX({ className }: { className: string }) {
   return (
-    <a href={X_URL} {...ext} className={`${className} min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-ink px-3.5 text-[13px] font-bold text-white sm:px-4 sm:text-sm`}>
-      在 X 关注我 <Arrow className="h-3.5 w-3.5" />
-    </a>
+    <Magnetic className={className}>
+      <a href={X_URL} {...ext} className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-ink px-3.5 text-[13px] font-bold text-white sm:px-4 sm:text-sm">
+        在 X 关注我 <Arrow className="h-3.5 w-3.5" />
+      </a>
+    </Magnetic>
   );
 }
 
+function currentNavId(pathname: string | null, current?: string) {
+  const path = current ?? pathname ?? "";
+  return nav.find((n) => path === n.href || path.startsWith(n.href))?.href;
+}
+
 export function SiteHeader({ current }: { current?: string }) {
+  const pathname = usePathname();
+  const active = currentNavId(pathname, current);
+
   return (
     <header className="sticky top-0 z-30 bg-paper/90 backdrop-blur-md">
       <a href="#main" className="skip-link">跳到主要内容</a>
@@ -34,12 +49,25 @@ export function SiteHeader({ current }: { current?: string }) {
           </Link>
           <FollowX className="inline-flex md:hidden" />
         </div>
-        <nav aria-label="主导航" className="flex flex-nowrap items-center gap-0.5 sm:gap-1.5">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={current === n.href ? "page" : undefined} className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-bold sm:px-3 sm:text-sm ${current === n.href ? "bg-white text-ink" : "text-muted"}`}>
-              {n.label}
-            </Link>
-          ))}
+        <nav aria-label="主导航" className="flex flex-nowrap items-center">
+          <AnimatedBackground
+            defaultValue={active}
+            enableHover
+            className="rounded-full bg-white shadow-[var(--shadow-raised)]"
+            transition={{ type: "spring", bounce: 0.16, duration: 0.38 }}
+          >
+            {nav.map((n) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                data-id={n.href}
+                aria-current={active === n.href ? "page" : undefined}
+                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-[13px] font-bold sm:px-3 sm:text-sm ${active === n.href ? "text-ink" : "text-muted"}`}
+              >
+                {n.label}
+              </Link>
+            ))}
+          </AnimatedBackground>
           <FollowX className="hidden md:inline-flex" />
         </nav>
       </div>
