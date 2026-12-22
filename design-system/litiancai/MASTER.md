@@ -1,6 +1,6 @@
 # 李天才个人站 · 设计规格
 
-视觉方向：风格 B · 活力 Bento 名片风（Vibrant Bento）。核对日期：2026-11-24。这是本站自己的规格。署名见 `design-system/NOTICE.md`。
+视觉方向：风格 B · 活力 Bento 名片风（Vibrant Bento）。核对日期：2026-12-23。这是本站自己的规格。署名见 `design-system/NOTICE.md`。
 
 ## 信息架构
 
@@ -13,7 +13,7 @@ BIT 证券和 Bybit 是两张卡。招商银行全币种 Visa 在 `bank` 组，�
 
 ## X 关注者
 
-全站只显示静态标注 `10K+`，日期写 `2026-11-24 更新`。这不是实时人数。文案、首页 Bento、meta / JSON-LD、`llms.txt` 都用 `lib/content.ts` 里的 `X_FOLLOWERS_LABEL` 与 `X_FOLLOWERS_AS_OF`。不要写回旧的精确个位数。
+全站只显示静态标注 `12.3K+`，日期写 `2026-12-23 更新`。这不是实时人数。文案、首页 Bento、meta / JSON-LD、`llms.txt` 都用 `lib/content.ts` 里的 `X_FOLLOWERS_LABEL` 与 `X_FOLLOWERS_AS_OF`。不要写回旧的精确个位数。
 
 ## 语义色
 
