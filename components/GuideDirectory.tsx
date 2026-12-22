@@ -50,10 +50,10 @@ export default function GuideDirectory() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="搜教程 / 动态"
           aria-label="搜索教程和动态"
-          className="min-h-12 w-full rounded-full border border-line bg-white py-2 pl-12 pr-24 text-base text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+          className="min-h-12 w-full rounded-full border border-line bg-surface py-2 pl-12 pr-24 text-base text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
         />
         {active && (
-          <button type="button" onClick={() => { setQ(""); input.current?.focus(); }} className="absolute right-1 top-1/2 inline-flex min-h-11 -translate-y-1/2 items-center rounded-full bg-ink px-3 text-sm font-bold text-white" aria-label="清除搜索">
+          <button type="button" onClick={() => { setQ(""); input.current?.focus(); }} className="absolute right-1 top-1/2 inline-flex min-h-11 -translate-y-1/2 items-center btn-solid rounded-full px-3 text-sm font-bold" aria-label="清除搜索">
             清除
           </button>
         )}
@@ -63,10 +63,10 @@ export default function GuideDirectory() {
       </p>
 
       {none ? (
-        <div className="mt-4 rounded-3xl bg-white px-6 py-12 text-center shadow-[var(--shadow-raised)]">
+        <div className="texture-card mt-4 px-6 py-12 text-center">
           <p className="text-xl font-extrabold">没找到相关内容</p>
           <p className="mt-2 text-sm text-muted">换个关键词试试，比如「嘉信」「Muse」「手机号」</p>
-          <button type="button" onClick={() => setQ("")} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-bold text-white">清除搜索</button>
+          <button type="button" onClick={() => setQ("")} className="mt-5 inline-flex min-h-11 items-center btn-solid rounded-full px-5 text-sm font-bold">清除搜索</button>
         </div>
       ) : (
         <>
@@ -91,7 +91,7 @@ export default function GuideDirectory() {
             <section id="writing" aria-labelledby="writing-title" className="mt-10 scroll-mt-28 pb-4">
               <h2 id="writing-title" className="text-xl font-black tracking-tight">更多动态</h2>
               <p className="mt-2 max-w-xl text-sm leading-6 text-muted">更早的 X 动态，和上面的常青教程分开。没有文章封面的只列文字，点开仍是原帖。</p>
-              <ul className="mt-4 overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-raised)]">
+              <ul className="texture-card mt-4 overflow-hidden">
                 {more.map((p) => (
                   <li key={p.id} className="border-t border-line first:border-t-0">
                     <a href={p.url} {...ext} className="flex min-h-11 min-w-0 flex-col gap-2 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">

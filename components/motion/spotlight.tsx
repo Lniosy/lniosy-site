@@ -68,7 +68,7 @@ export function Spotlight({
       aria-hidden
       className={cn(
         "pointer-events-none absolute rounded-full bg-[radial-gradient(circle_at_center,var(--tw-gradient-stops),transparent_72%)] blur-2xl transition-opacity duration-200",
-        "from-white/80 via-[#d9ccff]/45 to-transparent",
+        "from-[var(--glow-a)]/55 via-[var(--glow-b)]/25 to-transparent",
         isHovered ? "opacity-100" : "opacity-0",
         className,
       )}

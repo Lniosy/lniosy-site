@@ -3,6 +3,9 @@ import Link from "next/link";
 import { X_URL } from "@/lib/content";
 import { GITHUB_HANDLE, GITHUB_URL, PROJECT_SNAPSHOT, projectStats, projects, type Project } from "@/lib/projects";
 import { Arrow, Check } from "./Icons";
+import { BorderTrail } from "./motion/border-trail";
+import { CountUp } from "./motion/count-up";
+import { Spotlight } from "./motion/spotlight";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -26,7 +29,9 @@ function ProjectStage({ project, featured }: { project: Project; featured?: bool
 export function ProjectCard({ project, heading, featured = false }: { project: Project; heading: "h2" | "h3"; featured?: boolean }) {
   const Title = heading;
   return (
-    <article id={`project-${project.id}`} className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-white shadow-[var(--shadow-raised)]">
+    <article id={`project-${project.id}`} className="texture-card flex h-full scroll-mt-28 flex-col">
+      <BorderTrail />
+      <Spotlight />
       <ProjectStage project={project} featured={featured} />
       <div className="flex min-w-0 flex-1 flex-col gap-3 p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -41,8 +46,8 @@ export function ProjectCard({ project, heading, featured = false }: { project: P
           <p className="mt-0.5 font-mono text-xs text-muted">{project.repo}</p>
         </div>
         <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm font-bold">
-          <span className="whitespace-nowrap">{project.stars} Stars</span>
-          <span className="whitespace-nowrap text-muted">{project.forks} Forks</span>
+          <span className="whitespace-nowrap"><CountUp value={project.stars} /> Stars</span>
+          <span className="whitespace-nowrap text-muted"><CountUp value={project.forks} /> Forks</span>
           {featured && <span className="whitespace-nowrap font-semibold text-muted">快照 {PROJECT_SNAPSHOT}</span>}
         </p>
         <p className="text-pretty text-sm leading-6 text-muted">{project.summary}</p>
@@ -57,7 +62,7 @@ export function ProjectCard({ project, heading, featured = false }: { project: P
           </ul>
         )}
         {featured && <p className="text-xs leading-5 text-muted">仓库更新 {project.updated}</p>}
-        <a href={project.url} {...ext} aria-label={`${project.name} 的 GitHub 仓库`} className="mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-4 text-sm font-bold text-white">
+        <a href={project.url} {...ext} aria-label={`${project.name} 的 GitHub 仓库`} className="btn-solid relative z-10 mt-auto inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-sm font-bold">
           GitHub 仓库 <Arrow className="h-4 w-4" />
         </a>
       </div>
@@ -70,33 +75,35 @@ export function ProjectsIntro({ variant, titleId }: { variant: "home" | "page"; 
   const number = variant === "page" ? "text-[48px] sm:text-[60px]" : "text-[36px] sm:text-[44px]";
   return (
     <div className="grid items-stretch gap-4 lg:grid-cols-[1.4fr_0.9fr]">
-      <div className="flex flex-col rounded-[28px] bg-ink px-6 py-7 text-white sm:px-8 sm:py-8">
-        <p className="font-mono text-xs font-bold text-white/75">OPEN SOURCE · {PROJECT_SNAPSHOT} 快照</p>
-        <Title id={titleId} className="mt-3 text-balance text-[32px] font-black leading-tight tracking-tight sm:text-[40px]">开源项目</Title>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
+      <div className="hero-panel relative flex flex-col px-6 py-7 sm:px-8 sm:py-8">
+        <BorderTrail />
+        <p className="relative z-10 font-mono text-xs font-bold text-muted">OPEN SOURCE · {PROJECT_SNAPSHOT} 快照</p>
+        <Title id={titleId} className="relative z-10 mt-3 text-balance text-[32px] font-black leading-tight tracking-tight sm:text-[40px]">开源项目</Title>
+        <p className="relative z-10 mt-3 max-w-xl text-sm leading-6 text-muted sm:text-base sm:leading-7">
           <span className="block sm:inline">GitHub {GITHUB_HANDLE}，{projectStats.count} 个 50★ 以上原创仓库。</span>{" "}
           <span className="block sm:inline">合计 {projectStats.stars} Stars、{projectStats.forks} Forks。</span>{" "}
           <span className="block sm:inline"><span className="whitespace-nowrap">快照 {PROJECT_SNAPSHOT}</span>，不是实时计数。</span>
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <div className="relative z-10 mt-6 flex flex-col gap-3 sm:flex-row">
           {variant === "home" && (
-            <Link href="/projects/" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-5 text-sm font-bold text-ink">
+            <Link href="/projects/" className="btn-solid inline-flex min-h-12 items-center justify-center rounded-full px-5 text-sm font-bold">
               进入作品页
             </Link>
           )}
-          <a href={GITHUB_URL} {...ext} className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold ${variant === "page" ? "bg-white text-ink" : "border border-white/40 text-white"}`}>
+          <a href={GITHUB_URL} {...ext} className="btn-ghost inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-sm font-bold">
             GitHub {GITHUB_HANDLE} <Arrow className="h-4 w-4" />
           </a>
         </div>
       </div>
       <div className="grid h-full grid-cols-2 gap-4">
-        <div className="flex min-h-[148px] flex-col justify-center gap-2 rounded-[26px] bg-sun p-5">
-          <p className={`font-extrabold leading-none tabular-nums tracking-tight text-[#36302b] ${number}`}>{projectStats.stars}</p>
-          <p className="text-sm font-bold text-[#36302b]">Stars 合计<span className="mt-1 block text-xs font-semibold text-[#5c542e]">{PROJECT_SNAPSHOT} 快照</span></p>
+        <div className="stat-tile relative flex min-h-[148px] flex-col justify-center gap-2 overflow-hidden rounded-[26px] p-5">
+          <BorderTrail />
+          <p className={`relative z-10 font-extrabold leading-none tabular-nums tracking-tight ${number}`}><CountUp value={projectStats.stars} /></p>
+          <p className="relative z-10 text-sm font-bold">Stars 合计<span className="mt-1 block text-xs font-semibold text-muted">{PROJECT_SNAPSHOT} 快照</span></p>
         </div>
-        <div className="flex min-h-[148px] flex-col justify-center gap-2 rounded-[26px] bg-mint p-5">
-          <p className={`font-extrabold leading-none tabular-nums tracking-tight ${number}`}>{projectStats.forks}</p>
-          <p className="text-sm font-bold">Forks 合计<span className="mt-1 block text-xs font-semibold text-[#245252]">静态数据 · 非实时</span></p>
+        <div className="stat-tile relative flex min-h-[148px] flex-col justify-center gap-2 overflow-hidden rounded-[26px] p-5">
+          <p className={`relative z-10 font-extrabold leading-none tabular-nums tracking-tight ${number}`}><CountUp value={projectStats.forks} /></p>
+          <p className="relative z-10 text-sm font-bold">Forks 合计<span className="mt-1 block text-xs font-semibold text-muted">静态数据 · 非实时</span></p>
         </div>
       </div>
     </div>
@@ -130,13 +137,13 @@ export function ProjectsCatalog() {
 
 export function ProjectsFollow() {
   return (
-    <aside className="mt-4 flex flex-col items-start justify-between gap-4 rounded-[28px] bg-coral px-6 py-6 sm:flex-row sm:items-center">
+    <aside className="texture-card mt-4 flex flex-col items-start justify-between gap-4 px-6 py-6 sm:flex-row sm:items-center">
       <div className="min-w-0">
         <p className="font-mono text-xs font-bold">X · @Lniosytest</p>
         <p className="mt-1 text-balance text-xl font-extrabold leading-snug">在 X 关注李天才</p>
-        <p className="mt-1 text-sm leading-6 text-[#4c2c24]">开源仓库在 GitHub，日常实战写在 X。</p>
+        <p className="mt-1 text-sm leading-6 text-muted">开源仓库在 GitHub，日常实战写在 X。</p>
       </div>
-      <a href={X_URL} {...ext} className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-white">
+      <a href={X_URL} {...ext} className="btn-solid inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-bold">
         在 X 关注我 <Arrow className="h-4 w-4" />
       </a>
     </aside>

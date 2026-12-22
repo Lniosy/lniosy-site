@@ -42,10 +42,10 @@ export default function SiteSearch({ only, embedded = false }: { only?: "referra
             onChange={(e) => setQ(e.target.value)}
             placeholder={only === "referrals" ? "搜卡片 / 邀请码" : only === "posts" ? "搜文章" : "搜卡片 / 邀请码 / 文章"}
             aria-label="搜索全站邀请卡片和文章"
-            className="min-h-12 w-full rounded-full border border-line bg-white py-2 pl-12 pr-24 text-base text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
+            className="min-h-12 w-full rounded-full border border-line bg-surface py-2 pl-12 pr-24 text-base text-ink outline-none placeholder:text-muted [&::-webkit-search-cancel-button]:hidden"
           />
           {active && (
-            <button type="button" onClick={() => { setQ(""); input.current?.focus(); }} className="absolute right-1 top-1/2 inline-flex min-h-11 -translate-y-1/2 items-center rounded-full bg-ink px-3 text-sm font-bold text-white" aria-label="清除搜索">
+            <button type="button" onClick={() => { setQ(""); input.current?.focus(); }} className="absolute right-1 top-1/2 inline-flex min-h-11 -translate-y-1/2 items-center btn-solid rounded-full px-3 text-sm font-bold" aria-label="清除搜索">
               清除
             </button>
           )}
@@ -56,10 +56,10 @@ export default function SiteSearch({ only, embedded = false }: { only?: "referra
       </div>
 
       {none ? (
-        <div className="mb-12 rounded-3xl bg-white px-6 py-12 text-center shadow-[var(--shadow-raised)]">
+        <div className="mb-12 rounded-3xl bg-surface px-6 py-12 text-center shadow-[var(--shadow-raised)]">
           <p className="text-xl font-extrabold">没找到相关内容</p>
           <p className="mt-2 text-sm text-muted">换个关键词试试，比如「U卡」「Wise」「ITIN」</p>
-          <button type="button" onClick={() => setQ("")} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-bold text-white">清除搜索</button>
+          <button type="button" onClick={() => setQ("")} className="mt-5 inline-flex min-h-11 items-center btn-solid rounded-full px-5 text-sm font-bold">清除搜索</button>
         </div>
       ) : (
         <>
